@@ -1,0 +1,44 @@
+experiment_name: expression_resnet18_blur_robust
+seed: 46
+data_seed: 42
+device: auto
+
+data:
+  root: null
+  train_dir: train
+  test_dir: test
+  validation_fraction: 0.15
+  num_workers: 4
+  image_size: 112
+
+model:
+  name: fer_resnet18_pretrained
+  dropout: 0.30
+
+training:
+  epochs: 4
+  batch_size: 128
+  learning_rate: 0.00003
+  weight_decay: 0.0008
+  label_smoothing: 0.08
+  class_weight_power: 0.5
+  mixup_alpha: 0.20
+  gradient_clip_norm: 1.0
+  early_stopping_patience: 2
+  amp: true
+  monitor_metric: val_robust_score
+
+augmentation:
+  rotation_degrees: 10
+  translate: 0.06
+  scale_min: 0.92
+  scale_max: 1.08
+  horizontal_flip_probability: 0.5
+  random_erasing_probability: 0.12
+  blur_probability: 0.55
+  blur_radius_min: 0.25
+  blur_radius_max: 0.70
+
+evaluation:
+  tta_mode: flip_shift
+  blurred_validation_strength: 0.010

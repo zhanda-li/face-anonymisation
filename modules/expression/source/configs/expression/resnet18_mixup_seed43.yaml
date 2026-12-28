@@ -1,0 +1,40 @@
+experiment_name: expression_resnet18_mixup_seed43
+seed: 43
+data_seed: 42
+device: auto
+
+data:
+  root: null
+  train_dir: train
+  test_dir: test
+  validation_fraction: 0.15
+  num_workers: 4
+  image_size: 112
+
+model:
+  name: fer_resnet18_pretrained
+  dropout: 0.30
+
+training:
+  epochs: 6
+  batch_size: 128
+  learning_rate: 0.00005
+  weight_decay: 0.0007
+  label_smoothing: 0.08
+  class_weight_power: 0.5
+  mixup_alpha: 0.25
+  gradient_clip_norm: 1.0
+  early_stopping_patience: 3
+  amp: true
+  monitor_metric: val_macro_f1
+
+augmentation:
+  rotation_degrees: 10
+  translate: 0.06
+  scale_min: 0.92
+  scale_max: 1.08
+  horizontal_flip_probability: 0.5
+  random_erasing_probability: 0.12
+
+evaluation:
+  tta_mode: flip_shift

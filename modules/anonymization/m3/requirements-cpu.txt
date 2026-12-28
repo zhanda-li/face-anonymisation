@@ -1,0 +1,4 @@
+# Validated Python 3.10 environment. OpenCV 4.5.4 is provided by Ubuntu 22.04.
+numpy==1.23.5
+onnxruntime==1.23.2
+Pillow==9.0.1

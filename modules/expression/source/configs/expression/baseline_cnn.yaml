@@ -1,0 +1,34 @@
+experiment_name: baseline_cnn
+seed: 42
+device: auto
+
+data:
+  root: null
+  train_dir: train
+  test_dir: test
+  validation_fraction: 0.15
+  num_workers: 4
+
+model:
+  name: fer_small_cnn
+  dropout: 0.30
+
+training:
+  epochs: 30
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  label_smoothing: 0.05
+  class_weight_power: 0.5
+  gradient_clip_norm: 1.0
+  early_stopping_patience: 8
+  scheduler: cosine
+  amp: true
+  monitor_metric: val_macro_f1
+
+augmentation:
+  rotation_degrees: 7
+  translate: 0.05
+  scale_min: 0.95
+  scale_max: 1.05
+  horizontal_flip_probability: 0.5

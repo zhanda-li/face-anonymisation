@@ -1,0 +1,41 @@
+experiment_name: expression_hsemotion_ferplus
+seed: 42
+data_seed: 42
+device: auto
+
+data:
+  train_dir: train
+  test_dir: test
+  validation_fraction: 0.15
+  num_workers: 2
+  image_size: 160
+
+model:
+  name: fer_hsemotion_b0
+  dropout: 0.30
+
+training:
+  head_epochs: 12
+  head_batch_size: 512
+  head_learning_rate: 0.0015
+  head_early_stopping_patience: 4
+  feature_noise: 0.01
+  finetune_epochs: 4
+  batch_size: 64
+  finetune_learning_rate: 0.00008
+  finetune_early_stopping_patience: 2
+  finetune_mixup_alpha: 0.15
+  weight_decay: 0.0004
+  class_weight_power: 0.5
+  gradient_clip_norm: 1.0
+  ferplus_weight: 0.3
+  mixup_alpha: 0.2
+  unfreeze_blocks: 2
+
+augmentation:
+  rotation_degrees: 7
+  translate: 0.04
+  scale_min: 0.96
+  scale_max: 1.04
+  horizontal_flip_probability: 0.5
+  random_erasing_probability: 0.08
